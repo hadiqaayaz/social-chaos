@@ -1,0 +1,59 @@
+:root {
+  --ink: #171512;
+  --paper: #faf8f3;
+  --red: #e8412c;
+  --red-dark: #b82f1e;
+  --yellow: #ffc22e;
+  --blue: #1e3fe0;
+  --blue-dark: #142c9e;
+  --stone: #9a9488;
+
+  --font-masthead: "Fraunces", Georgia, serif;
+  --font-display: "Archivo Black", "Helvetica Neue", sans-serif;
+  --font-body: "Inter", "Helvetica Neue", sans-serif;
+  --font-mono: "Space Mono", "SFMono-Regular", monospace;
+
+  --container: 1180px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--blue);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,306 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap");
+
+.sv-section {
+  --sv-paper: #cfe1fb;
+  --sv-ink: #171412;
+  --sv-red: #e8432f;
+  --sv-blue: #2451b0;
+  --sv-yellow: #f5c518;
+  --sv-cream: #fffdf8;
+  --sv-line: rgba(23, 20, 18, 0.14);
+
+  background: var(--sv-paper);
+  padding: 100px 32px 140px;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--sv-ink);
+}
+.sv-section * {
+  box-sizing: border-box;
+}
+
+.sv-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.sv-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.sv-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sv-yellow);
+}
+
+.sv-display {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  text-transform: lowercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.04;
+  margin: 14px 0 16px;
+  max-width: 640px;
+}
+.sv-accent {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sv-red);
+}
+
+.sv-sub {
+  font-size: 16px;
+  opacity: 0.68;
+  max-width: 460px;
+  margin-bottom: 56px;
+}
+
+.sv-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: start;
+}
+
+/* ---- service list ---- */
+.sv-list {
+  display: flex;
+  flex-direction: column;
+}
+.sv-item {
+  border-bottom: 1px solid var(--sv-line);
+}
+.sv-row {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 6px;
+  font-family: "Space Grotesk", sans-serif;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+.sv-row:hover {
+  background: rgba(23, 20, 18, 0.05);
+}
+.sv-row:focus-visible {
+  outline: 3px solid var(--sv-yellow);
+  outline-offset: -3px;
+}
+.sv-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sv-name {
+  flex: 1;
+  font-size: 19px;
+  font-weight: 600;
+}
+.sv-action {
+  appearance: none;
+  cursor: pointer;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: var(--sv-cream);
+  border: 1.5px solid rgba(23, 20, 18, 0.16);
+  color: var(--sv-ink);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.sv-action.is-active {
+  background: var(--sv-red);
+  border-color: var(--sv-red);
+  color: var(--sv-cream);
+}
+.sv-chevron {
+  font-size: 26px;
+  line-height: 1;
+  opacity: 0.6;
+  transform: rotate(90deg);
+  transition: transform 0.25s ease;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sv-chevron.is-open {
+  transform: rotate(-90deg);
+}
+.sv-desc {
+  padding: 0 6px 22px 38px;
+  margin-top: -6px;
+}
+.sv-desc p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  opacity: 0.8;
+  max-width: 460px;
+  margin: 0;
+}
+
+/* ---- receipt ---- */
+.sv-receipt-wrap {
+  position: sticky;
+  top: 32px;
+}
+.sv-receipt {
+  background: var(--sv-cream);
+  border-radius: 4px;
+  padding: 32px 28px 28px;
+  box-shadow: 0 30px 60px -24px rgba(23, 20, 18, 0.3);
+  font-family: "Space Mono", "Courier New", monospace;
+  position: relative;
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 97%,
+    96% 100%,
+    92% 97%,
+    88% 100%,
+    84% 97%,
+    80% 100%,
+    76% 97%,
+    72% 100%,
+    68% 97%,
+    64% 100%,
+    60% 97%,
+    56% 100%,
+    52% 97%,
+    48% 100%,
+    44% 97%,
+    40% 100%,
+    36% 97%,
+    32% 100%,
+    28% 97%,
+    24% 100%,
+    20% 97%,
+    16% 100%,
+    12% 97%,
+    8% 100%,
+    4% 97%,
+    0% 100%
+  );
+  padding-bottom: 48px;
+}
+
+.sv-receipt-head {
+  text-align: center;
+  border-bottom: 1px dashed var(--sv-line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.sv-receipt-title {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  text-transform: lowercase;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.sv-receipt-meta {
+  font-size: 11px;
+  opacity: 0.55;
+  margin-top: 6px;
+  letter-spacing: 0.02em;
+}
+
+.sv-receipt-cols {
+  display: grid;
+  grid-template-columns: 34px 1fr 70px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  opacity: 0.5;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sv-line);
+  margin-bottom: 6px;
+}
+
+.sv-receipt-empty {
+  font-size: 13px;
+  opacity: 0.55;
+  padding: 22px 0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.sv-receipt-line {
+  display: grid;
+  grid-template-columns: 34px 1fr 70px;
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px dashed rgba(23, 20, 18, 0.08);
+  align-items: center;
+}
+.sv-receipt-line span:last-child {
+  color: var(--sv-blue);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.sv-receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px solid var(--sv-ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.sv-receipt-btn {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  background: var(--sv-yellow);
+  color: var(--sv-ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: 100px;
+  box-shadow: 0 14px 26px -10px rgba(245, 197, 24, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sv-receipt-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -8px rgba(245, 197, 24, 0.6);
+}
+.sv-receipt-btn:focus-visible {
+  outline: 3px solid var(--sv-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .sv-grid {
+    grid-template-columns: 1fr;
+  }
+  .sv-receipt-wrap {
+    position: static;
+  }
+  .sv-name {
+    font-size: 17px;
+  }
+}

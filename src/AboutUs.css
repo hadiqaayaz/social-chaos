@@ -1,0 +1,398 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;1,500&display=swap");
+
+.au-hero {
+  --au-paper: #faf6ee;
+  --au-ink: #171412;
+  --au-red: #e8432f;
+  --au-blue: #2451b0;
+  --au-yellow: #f5c518;
+  --au-cream: #fffdf8;
+  --au-pastel-orange: #fbe0c8;
+  --au-line: rgba(23, 20, 18, 0.14);
+
+  box-sizing: border-box;
+  background: var(--au-paper);
+  color: var(--au-ink);
+  font-family: "Space Grotesk", sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 72px 32px 100px;
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 44px;
+}
+.au-hero *,
+.au-hero *::before,
+.au-hero *::after {
+  box-sizing: border-box;
+}
+
+.au-display {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  text-transform: lowercase;
+  letter-spacing: -0.01em;
+}
+.au-accent {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* -------- LEFT COLUMN -------- */
+.au-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.au-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.au-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--au-red);
+}
+.au-hero h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.04;
+  margin-top: 14px;
+  max-width: 560px;
+}
+
+/* card fan block */
+.au-fanblock {
+  background: var(--au-pastel-orange);
+  border: 1px solid rgba(23, 20, 18, 0.08);
+  border-radius: 26px;
+  padding: 40px 40px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.au-fanblock .au-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--au-red);
+  margin-bottom: 6px;
+}
+.au-fanblock h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+  margin-bottom: 34px;
+  max-width: 420px;
+}
+
+.au-fan {
+  position: relative;
+  height: 260px;
+}
+.au-card {
+  position: absolute;
+  top: 0;
+  width: 172px;
+  height: 236px;
+  border-radius: 18px;
+  padding: 22px 20px;
+  box-shadow: 0 18px 34px -14px rgba(23, 20, 18, 0.3);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.au-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at 18% 12%,
+    rgba(255, 255, 255, 0.32),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+.au-card:hover {
+  transform: translateY(-30px) scale(1.06) rotate(0deg) !important;
+  box-shadow: 0 36px 56px -18px rgba(23, 20, 18, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  z-index: 50 !important;
+}
+.au-card .au-tag {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.au-card .au-tag svg {
+  width: 20px;
+  height: 20px;
+}
+.au-card h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: lowercase;
+  margin-bottom: 10px;
+}
+.au-card ul {
+  list-style: none;
+  font-size: 11.5px;
+  line-height: 1.7;
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+}
+.au-card ul li::before {
+  content: "✦ ";
+  font-size: 8px;
+  vertical-align: 1px;
+}
+
+.c1 {
+  left: 0%;
+  background: linear-gradient(155deg, #226b59 0%, #17493b 100%);
+  color: var(--au-cream);
+  transform: rotate(-8deg);
+  z-index: 10;
+}
+.c2 {
+  left: 20%;
+  background: linear-gradient(155deg, #3d6bd6 0%, #1c3f96 100%);
+  color: var(--au-cream);
+  transform: rotate(-2deg);
+  z-index: 20;
+}
+.c3 {
+  left: 40%;
+  background: linear-gradient(155deg, #f0563e 0%, #c72a1c 100%);
+  color: var(--au-cream);
+  transform: rotate(4deg);
+  z-index: 30;
+}
+.c4 {
+  left: 60%;
+  background: linear-gradient(155deg, #ffd347 0%, #f0ab0e 100%);
+  color: var(--au-ink);
+  transform: rotate(10deg);
+  z-index: 20;
+}
+
+/* phone mockup block */
+.au-phoneblock {
+  background: var(--au-ink);
+  border-radius: 26px;
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  position: relative;
+  overflow: hidden;
+}
+.au-phoneblock::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 197, 24, 0.18), transparent 70%);
+  top: -120px;
+  right: -80px;
+}
+.au-device {
+  background: linear-gradient(155deg, #2b2b2b, #111);
+  border-radius: 22px;
+  padding: 8px;
+  width: 290px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  transform: rotate(-3deg);
+  position: relative;
+}
+.au-device::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #444;
+}
+.au-screen {
+  background: var(--au-cream);
+  border-radius: 16px;
+  padding: 34px 22px;
+  text-align: center;
+}
+.au-screen p {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  text-transform: lowercase;
+  font-size: 19px;
+  line-height: 1.28;
+  color: var(--au-ink);
+  margin: 0;
+}
+.au-screen .au-accent {
+  color: var(--au-red);
+  font-size: 21px;
+}
+
+.au-contact-btn {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--au-yellow);
+  color: var(--au-ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 100px;
+  box-shadow: 0 14px 26px -10px rgba(245, 197, 24, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.au-contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -8px rgba(245, 197, 24, 0.55);
+}
+.au-contact-btn:focus-visible {
+  outline: 3px solid var(--au-blue);
+  outline-offset: 3px;
+}
+
+/* -------- RIGHT COLUMN : FILMSTRIP -------- */
+.au-filmstrip-wrap {
+  background: #0e0e0e;
+  border-radius: 26px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.5);
+}
+.au-film-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0e0e0e;
+  contain: strict;
+}
+.au-film-track {
+  display: flex;
+  flex-direction: column;
+  animation: au-scroll-film 22s linear infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+.au-frame {
+  position: relative;
+  padding: 10px 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  contain: layout paint;
+}
+.au-hole-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+}
+.au-hole {
+  width: 10px;
+  height: 14px;
+  background: #0e0e0e;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 2px #222;
+  display: block;
+}
+.au-frame-img {
+  flex: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid #1c1c1c;
+}
+.au-frame-img img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(0.06) contrast(1.03);
+}
+
+@keyframes au-scroll-film {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-film-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .au-hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .au-fan {
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    position: static;
+  }
+  .au-card {
+    position: static;
+    transform: none !important;
+    width: calc(50% - 9px);
+    height: auto;
+    min-height: 200px;
+  }
+  .au-filmstrip-wrap {
+    max-width: 340px;
+    margin: 0 auto;
+    height: 520px;
+  }
+}
+@media (max-width: 560px) {
+  .au-card {
+    width: 100%;
+  }
+  .au-device {
+    width: 100%;
+  }
+}
